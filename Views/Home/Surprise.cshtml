@@ -1,0 +1,194 @@
+﻿@{
+    ViewData["Title"] = "Surprise";
+}
+
+<style>
+    .container-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 80vh;
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.9);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        max-width: 350px;
+        width: 90%;
+    }
+
+    h1 {
+        color: #ff4b5c;
+        margin-bottom: 10px;
+    }
+
+    button {
+        margin-top: 15px;
+        background: #ff4b5c;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+    }
+
+    .typing {
+        border-right: 2px solid black;
+        display: inline-block;
+    }
+
+    .hearts span {
+        position: fixed;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+    }
+
+    @@keyframes floatUp {
+        0% {
+            bottom: -10px;
+            opacity: 1;
+        }
+
+        100% {
+            bottom: 100%;
+            opacity: 0;
+        }
+    }
+
+    #secretCard {
+        display: none;
+        opacity: 0;
+        transition: 0.5s;
+    }
+
+        #secretCard.show {
+            opacity: 1;
+        }
+
+    #cakeEmoji {
+        font-size: 80px;
+        transition: 0.5s;
+    }
+</style>
+
+<div class="container-center">
+
+    <!-- MAIN CARD -->
+    <div class="card" id="mainCard">
+        <h1 id="title"></h1>
+
+        <p id="message" class="typing"></p>
+
+        <button onclick="showCake()">Click for Surprise 🎁</button>
+    </div>
+
+    <!-- 🎂 CAKE SECTION -->
+    <div class="card" id="cakeSection" style="display:none;">
+        <h2>🎂 Make a wish & blow the candle</h2>
+
+        <div id="cakeEmoji">🎂🕯️🕯️</div>
+
+        <button onclick="blowCandle()">Blow Candle 🕯️</button>
+
+        <div id="cutSection" style="display:none;">
+            <button onclick="cutCake()">Cut Cake 🍰</button>
+        </div>
+    </div>
+
+    <!-- SECRET -->
+    <div class="card" id="secretCard">
+        <button onclick="secret()">Ek secret hai 😏</button>
+        <p id="secretMsg"></p>
+    </div>
+
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<audio id="bgMusic" loop>
+    <source src="/music/n.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    let name = localStorage.getItem("username");
+
+    document.getElementById("title").innerHTML =
+        "🎂 Happy Birthday<br>" + name;
+
+    // typing
+    let text = "Zyada baat nahi hoti par tum special ho 🙂";
+    let i = 0;
+
+    function typeWriter() {
+        if (i < text.length) {
+            document.getElementById("message").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, 50);
+        }
+    }
+    typeWriter();
+
+    // STEP 1 → SHOW CAKE
+    function showCake() {
+        document.getElementById("mainCard").style.display = "none";
+        document.getElementById("cakeSection").style.display = "block";
+
+        document.getElementById("bgMusic").play();
+    }
+
+    // STEP 2 → BLOW CANDLE
+    function blowCandle() {
+        document.getElementById("cakeEmoji").innerText = "🎂";
+
+        document.getElementById("cutSection").style.display = "block";
+    }
+
+    // STEP 3 → CUT CAKE
+    function cutCake() {
+        document.getElementById("cakeEmoji").innerText = "🍰";
+
+        // hearts
+        for (let i = 0; i < 20; i++) {
+            let span = document.createElement("span");
+            span.innerText = "💖";
+            span.style.left = Math.random() * 100 + "%";
+            span.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.getElementById("hearts").appendChild(span);
+        }
+
+        // show secret
+        setTimeout(() => {
+            let card = document.getElementById("secretCard");
+            card.style.display = "block";
+
+            setTimeout(() => {
+                card.classList.add("show");
+            }, 50);
+
+        }, 1500);
+    }
+
+    function secret() {
+        document.getElementById("secretMsg").innerText =
+                "Honestly…Tumhari smile ke liye ye sab worth tha 🙂 Happy Birthday Shagun 💖";
+    }
+
+    // music fallback
+    window.addEventListener("DOMContentLoaded", function () {
+        let music = document.getElementById("bgMusic");
+
+        music.volume = 0.3;
+
+        music.play().catch(() => {
+            document.body.addEventListener("click", function () {
+                music.play();
+            }, { once: true });
+        });
+    });
+</script>

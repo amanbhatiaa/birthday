@@ -1,0 +1,200 @@
+﻿@{
+    ViewData["Title"] = "Birthday";
+}
+
+<style>
+    .intro-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-size: 24px;
+        z-index: 9998;
+    }
+
+        .intro-screen button {
+            margin: 10px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+    .no-popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .no-box {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        width: 280px;
+    }
+
+    button {
+        background: #ff4b5c;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+
+    .title-animate {
+        font-size: 40px;
+        text-align: center;
+        opacity: 0;
+        transform: scale(0.5);
+        transition: 0.5s;
+        margin-top: 100px;
+    }
+
+    .cake-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #fff3e6;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 9999;
+        font-size: 28px;
+    }
+
+    #countdown {
+        font-size: 50px;
+        color: #ff4b5c;
+        margin: 20px;
+    }
+
+    #cake {
+        font-size: 70px;
+    }
+</style>
+
+<!-- Intro -->
+<div id="intro1" class="intro-screen">
+    ✨ It's Your Special Day Yeyey!
+</div>
+
+<div id="intro2" class="intro-screen" style="display:none;">
+    <p>✨ Do you wanna see what I made??</p>
+    <button onclick="startSite()">Yes!</button>
+    <button onclick="noFun()">No</button>
+</div>
+
+<!-- Cake -->
+<div id="cakeScreen" class="cake-screen">
+    <h2>🎂 Blow the candles!</h2>
+    <div id="countdown">5</div>
+    <div id="cake">🎂🕯️🕯️🕯️</div>
+</div>
+
+<!-- No Popup -->
+<div id="noPopup" class="no-popup">
+    <div class="no-box">
+        <h3>😏 Arey sach me nahi dekhna?</h3>
+        <p>Itna effort kiya hai maine 🥺</p>
+        <button onclick="closeNo()">Theek hai dikhao 😄</button>
+    </div>
+</div>
+
+<!-- Title -->
+<h1 id="title" class="title-animate"></h1>
+
+<div style="text-align:center;">
+    <button onclick="goToSurprise()">Click for Surprise 🎂</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="/music/m.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // Intro flow
+    setTimeout(() => {
+        intro1.style.display = "none";
+        intro2.style.display = "flex";
+    }, 2000);
+
+    function startSite() {
+        intro2.style.display = "none";
+        cakeScreen.style.display = "flex";
+        startCountdown();
+    }
+
+    function startCountdown() {
+        let count = 5;
+        let el = document.getElementById("countdown");
+
+        let interval = setInterval(() => {
+            count--;
+            el.innerText = count;
+
+            if (count === 0) {
+                clearInterval(interval);
+
+                // Candle off
+                document.getElementById("cake").innerText = "🎂";
+
+                setTimeout(() => {
+                    cakeScreen.style.display = "none";
+
+                    // Direct name
+                    let name = "SHAGUN";
+
+                    title.innerHTML = "🎂 Happy Birthday<br>" + name + " 💖";
+                    title.style.display = "block";
+
+                    setTimeout(() => {
+                        title.style.opacity = "1";
+                        title.style.transform = "scale(1)";
+                    }, 100);
+
+                    bgMusic.play();
+
+                }, 1500);
+            }
+        }, 1000);
+    }
+
+    function noFun() {
+        noPopup.style.display = "flex";
+    }
+
+    function closeNo() {
+        noPopup.style.display = "none";
+        intro2.style.display = "flex";
+    }
+
+    function goToSurprise() {
+        window.location.href = "/Home/Surprise";
+    }
+
+    // Music fallback
+    window.addEventListener("DOMContentLoaded", () => {
+        bgMusic.volume = 0.3;
+        bgMusic.play().catch(() => {
+            document.body.addEventListener("click", () => bgMusic.play(), { once: true });
+        });
+    });
+</script>
