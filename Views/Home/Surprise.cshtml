@@ -1,4 +1,4 @@
-﻿@{
+@{
     ViewData["Title"] = "Surprise";
 }
 
@@ -82,9 +82,7 @@
     <!-- MAIN CARD -->
     <div class="card" id="mainCard">
         <h1 id="title"></h1>
-
         <p id="message" class="typing"></p>
-
         <button onclick="showCake()">Click for Surprise 🎁</button>
     </div>
 
@@ -94,7 +92,8 @@
 
         <div id="cakeEmoji">🎂🕯️🕯️</div>
 
-        <button onclick="blowCandle()">Blow Candle 🕯️</button>
+        <!-- ✅ Blow button with ID -->
+        <button id="blowBtn" onclick="blowCandle()">Blow Candle 🕯️</button>
 
         <div id="cutSection" style="display:none;">
             <button onclick="cutCake()">Cut Cake 🍰</button>
@@ -116,12 +115,13 @@
 </audio>
 
 <script>
-    let name = localStorage.getItem("username");
+    // 👉 FIXED NAME
+    let name = "Shagun";
 
     document.getElementById("title").innerHTML =
-        "🎂 Happy Birthday<br>Shagun" ;
+        "🎂 Happy Birthday<br><span style='color:#ff4b5c;'>" + name + " 💖</span>";
 
-    // typing
+    // typing effect
     let text = "Zyada baat nahi hoti par tum special ho 🙂";
     let i = 0;
 
@@ -144,8 +144,13 @@
 
     // STEP 2 → BLOW CANDLE
     function blowCandle() {
+        // Candle off
         document.getElementById("cakeEmoji").innerText = "🎂";
 
+        // ❌ Hide blow button permanently
+        document.getElementById("blowBtn").style.display = "none";
+
+        // ✔️ Show cut cake button
         document.getElementById("cutSection").style.display = "block";
     }
 
@@ -153,7 +158,7 @@
     function cutCake() {
         document.getElementById("cakeEmoji").innerText = "🍰";
 
-        // hearts
+        // hearts animation
         for (let i = 0; i < 20; i++) {
             let span = document.createElement("span");
             span.innerText = "💖";
@@ -176,7 +181,7 @@
 
     function secret() {
         document.getElementById("secretMsg").innerText =
-                "Honestly…Tumhari smile ke liye ye sab worth tha 🙂 Happy Birthday Shagun 💖";
+            "Honestly… Tumhari smile ke liye ye sab worth tha 🙂 Happy Birthday Shagun 💖";
     }
 
     // music fallback
